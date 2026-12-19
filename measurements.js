@@ -1,0 +1,6 @@
+// Owner-confirmed clear dimensions, metres. Origins are the inner finish faces.
+export const measured=Object.freeze({kitchenWidth:3.31,livingWidth:3.45,livingDepth:4.60,partitionThickness:.344,windowPierLength:.27,mainPartitionLength:3.72,hallProjection:.755,bathWidth:1.80,bathDepth:1.90,closetDepth:1.80,ceiling:3.20});
+// Approximate exterior-wall depth; keep confirmed interior dimensions unchanged.
+export const facade=Object.freeze({thickness:.40,innerZ:.06,outerZ:-.34,frameZ:-.14});
+const west=.06,north=.06,partitionWest=west+measured.kitchenWidth,partitionEast=partitionWest+measured.partitionThickness,east=partitionEast+measured.livingWidth,roomEnd=north+measured.livingDepth,roomWall=roomEnd+.06,hallStart=roomWall+.06,rear=hallStart+measured.bathDepth;
+export const layout=Object.freeze({west,north,partitionWest,partitionEast,partitionCenter:(partitionWest+partitionEast)/2,east,eastWall:east+.06,roomEnd,roomWall,hallStart,rear,rearWall:rear+.06,pierEnd:north+measured.windowPierLength,mainStart:roomEnd-measured.mainPartitionLength,partitionEnd:hallStart+measured.hallProjection,bathEast:west+measured.bathWidth,bathWall:west+measured.bathWidth+.06,closetRear:hallStart+measured.closetDepth});
