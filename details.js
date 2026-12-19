@@ -115,10 +115,27 @@ export function detailedInterior({root,m,H,box,cyl,rod,sphere,collisions,rendere
  for(const x of [3.957,4.987]){box(x,1.13,4.72,.025,2.26,.15,m.white);for(const y of [.28,1.12,2.01])cyl(x,y,4.635,.009,.065,chrome);}
  const livingAction=upgrade.action('living-door','living','Двери комнаты',[livingLeft,livingRight],v=>{livingLeft.rotation.y=v*1.46;livingRight.rotation.y=-v*1.46;},1);livingAction.rooms=['living','hall'];
  function solidDoor(x,z,w,hand=1,h=2.26){const g=upgrade.group(x,0,z),leaf=new T.Group();leaf.scale.x=hand;g.add(leaf);rounded(w/2,h/2,0,w,h,.044,m.white,.006,leaf);for(const xx of [w*.27,w*.73])for(const yy of [h*.19,h*.50,h*.81])for(const side of [-1,1])rounded(xx,yy,side*.026,w*.36,h*.24,.012,m.white,.005,leaf);rod([w-.13,1.01,.044],[w-.035,1.01,.044],.012,chrome,leaf);return g;}
- const kitchenDoor=solidDoor(3.10,4.655,.86,-1);const kitchenAction=upgrade.action('kitchen-door','kitchen','Дверь кухни',[kitchenDoor],v=>kitchenDoor.rotation.y=-v*1.51,1);kitchenAction.rooms=['kitchen','hall'];
- const closetDoor=solidDoor(6.604,4.64,.69,-1,2.08);const closetAction=upgrade.action('closet-door','closet','Дверь гардеробной',[closetDoor],v=>closetDoor.rotation.y=-v*1.48,1);closetAction.rooms=['closet','living'];
+ // Flat white leaf with diagonal milled grooves, as on the closet door in IMG_8845.
+ // Lines are given in leaf fractions: u from the hinge side, v from the top.
+ function diagonalDoor(x,z,w,hand=1,h=2.08){const g=upgrade.group(x,0,z),leaf=new T.Group();leaf.scale.x=hand;g.add(leaf);rounded(w/2,h/2,0,w,h,.044,m.white,.004,leaf);
+  const groove=new T.MeshStandardMaterial({color:'#bdb9ae',roughness:.8});
+  const lines=[[0,.127,1,.056],[0,.067,1,.405],[0,.21,.69,.62],[0,.39,1,.73],[0,.78,1,.85],[0,.845,.2,.89]];
+  for(const [u0,v0,u1,v1] of lines){const x0=u0*w,y0=h*(1-v0),x1=u1*w,y1=h*(1-v1),len=Math.hypot(x1-x0,y1-y0),ang=Math.atan2(y1-y0,x1-x0);for(const side of [-1,1]){const gm=new T.Mesh(new T.BoxGeometry(len,.006,.002),groove);gm.position.set((x0+x1)/2,(y0+y1)/2,side*.0225);gm.rotation.z=ang;leaf.add(gm);}}
+  for(const side of [-1,1]){rounded(w-.075,1.0,side*.03,.03,.03,.02,chrome,.006,leaf);rounded(w-.12,1.0,side*.045,.11,.018,.022,chrome,.006,leaf);rounded(w-.075,.92,side*.025,.025,.025,.008,chrome,.004,leaf);}
+  return g;}
+ const kitchenDoor=glazedDoor(3.10,4.655,.86,-1);const kitchenAction=upgrade.action('kitchen-door','kitchen','Дверь кухни',[kitchenDoor],v=>kitchenDoor.rotation.y=-v*1.51,1);kitchenAction.rooms=['kitchen','hall'];
+ const closetDoor=diagonalDoor(6.604,4.64,.69,-1,2.08);const closetAction=upgrade.action('closet-door','closet','Дверь гардеробной',[closetDoor],v=>closetDoor.rotation.y=-v*1.48,1);closetAction.rooms=['closet','living'];
  const bathDoor=upgrade.group(1.995,0,5.265);rounded(0,1.126,.37,.045,2.252,.74,m.white,.008,bathDoor);for(const z of [.15,.37,.59])for(const y of [.28,.69,1.10,1.51,1.92])rounded(.028,y,z,.018,.32,.18,m.white,.005,bathDoor);rod([.06,1.02,.60],[.06,1.02,.70],.012,chrome,bathDoor);
  const bathAction=upgrade.action('bath-door','bath','Дверь санузла',[bathDoor],v=>bathDoor.rotation.y=v*Math.PI*.49,1);bathAction.rooms=['bath','hall'];
+ // Two small framed leaf prints above the toilet on the black wall (IMG_8856, IMG_8823).
+ {const frameMat=new T.MeshStandardMaterial({color:'#1b1c1d',roughness:.5}),matte=new T.MeshStandardMaterial({color:'#f1efe9',roughness:.9}),leafMat=new T.MeshStandardMaterial({color:'#6f7570',roughness:.6,metalness:.2});
+  for(const z of [5.07,5.36]){const g=upgrade.group(.072,2.02,z,Math.PI/2);rounded(0,0,0,.26,.26,.022,frameMat,.004,g);box(0,0,.012,.215,.215,.004,matte,false,g);const leaf=new T.Mesh(new T.SphereGeometry(1,16,10),leafMat);leaf.scale.set(.075,.03,.006);leaf.rotation.z=.6;leaf.position.set(0,0,.016);g.add(leaf);rod([-.055,-.04,.017],[.055,.04,.017],.0025,leafMat,g);}}
+ // Black wall bars with red climbing holds on the closet's west wall (IMG_0006).
+ {const bars=new T.MeshStandardMaterial({color:'#151617',roughness:.45,metalness:.3}),hold=new T.MeshStandardMaterial({color:'#c4262e',roughness:.6});const x=5.76;
+  for(const z of [5.30,5.92])box(x,1.25,z,.05,2.5,.07,bars);
+  for(let y=.25;y<2.45;y+=.27)rod([x+.01,y,5.30],[x+.01,y,5.92],.016,bars);
+  for(const [y,z] of [[.75,5.42],[1.15,5.78],[1.6,5.50],[2.0,5.83],[2.3,5.40]]){const o=sphere(x+.06,y,z,.045,.035,.04,hold);o.castShadow=true;}
+  collisions.push({x0:5.674,x1:5.84,z0:5.25,z1:5.97});}
  // Layered ceiling cornices and fluted tall door casings give the real proportions.
  for(const z of [.085,4.64])for(let i=0;i<3;i++)box(5.433,H-.08-i*.018,z,3.42,.016,.025+i*.014,m.white);
  for(const x of [3.746,7.144])for(let i=0;i<3;i++)box(x,H-.08-i*.018,2.38,.025+i*.014,.016,4.60,m.white);

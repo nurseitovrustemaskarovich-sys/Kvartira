@@ -12,3 +12,50 @@
 #dimension-note{max-height:48vh;overflow-y:auto;margin:8px 0 0;padding:0 3px 3px;scrollbar-width:thin}#dimension-note h2{font-size:16px;margin:8px 0;color:#f8f6f2}#dimension-note h3{font-size:14px;margin:14px 0 6px;color:#dfbd92}#dimension-note .measure-hint{font-size:14px;line-height:1.4;margin:0 0 8px;color:#cbd7dc}.interaction-panel .measurement-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0;padding:10px 8px;font-size:14px;line-height:1.3}.measurement-row strong{white-space:nowrap;color:#fff}.interaction-panel .measurement-row[aria-pressed=true]{background:#e1b981;color:#182b36}.measurement-row[aria-pressed=true] strong{color:#182b36}.interaction-panel:has(#dimension-note:not([hidden])){width:270px}.interaction-panel:has(#dimension-note:not([hidden])) #object-actions{display:none}
 @media(max-width:700px){.interaction-panel:has(#dimension-note:not([hidden])){width:230px;bottom:168px;max-height:58vh;overflow:auto}#dimension-note{max-height:34vh}.interaction-panel:has(#dimension-note:not([hidden]))+#map-panel{display:none}}
 .interaction-panel:has(#dimension-note:not([hidden]))+.map-panel{display:none}
+
+/* --- Listing card, tour, compact phone layout --- */
+.short{display:none}
+.tour-button{background:#e1b981;color:#182b36;padding:12px 16px;border-radius:8px;font-size:14px;font-weight:600;flex-shrink:0}
+.tour-button.selected{background:#f0efea}
+.more-button{display:none;background:#152a35ed;border:1px solid #ffffff25;width:44px;height:44px;border-radius:10px;font-size:22px;line-height:1;flex-shrink:0}
+.more-button[aria-expanded=true]{background:#e1b981;color:#182b36}
+#listing-info{font-family:Georgia,serif;font-style:italic;font-weight:700}
+#fade{position:absolute;inset:0;background:#0d1c25;opacity:0;pointer-events:none;transition:opacity .35s;z-index:5}#fade.on{opacity:1}
+#intro{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,#0f212cb0,#0b1a23e6)}
+#intro[hidden]{display:none}
+.intro-card{width:min(460px,100%);background:#f4f2ec;color:#1d3340;border-radius:18px;padding:30px 30px 24px;box-shadow:0 30px 90px #0009}
+.intro-card .eyebrow{color:#8a6a3f}
+.intro-card h2{font-size:28px;font-weight:600;margin:8px 0 6px;line-height:1.2}
+#intro-price{font-size:22px;font-weight:600;margin:4px 0 0;color:#1d3340}
+#intro-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+#intro-facts div{background:#e6e3da;border-radius:10px;padding:10px 10px 9px}
+#intro-facts span{display:block;font-size:12px;color:#5e6b70;margin-bottom:3px}
+#intro-facts strong{font-size:15px;font-weight:600}
+.intro-actions{display:flex;gap:8px}
+.intro-actions button{flex:1;padding:14px 12px;border-radius:10px;font-size:15px;font-weight:600;background:#dcd8cd;color:#1d3340}
+.intro-actions button.primary{background:#1d3340;color:#f4f2ec}
+#intro-contact{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#intro-contact[hidden]{display:none}
+#intro-contact a{display:block;text-align:center;padding:13px;border-radius:10px;background:#e1b981;color:#182b36;font-weight:600;text-decoration:none}
+#intro-contact a.wa{background:#25d366;color:#fff}
+#intro-note{font-size:12px;line-height:1.45;color:#66747a;margin:14px 0 0}
+@media(max-width:700px){
+ header{padding:12px 12px}.mark{font-size:28px}.brand{gap:8px}.brand strong{font-size:17px;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand div>span{display:none}
+ #fullscreen{display:none}.header-right{gap:8px}.header-right button{width:36px;height:36px;font-size:18px}
+ .rooms{top:62px;left:10px;right:10px;padding:4px;gap:3px}.rooms button{padding:8px 11px;font-size:13px}
+ .location{top:114px;left:14px}.location .eyebrow,.location p{display:none}.location h1{font-size:18px;margin:0}
+ .interaction-panel,.map-panel{display:none}
+ body.panels-open .interaction-panel{display:block;right:10px;top:auto;bottom:80px!important;width:180px;max-height:calc(100% - 280px);overflow:auto}
+ body.panels-open .map-panel{display:block;top:108px;right:10px;bottom:auto!important;width:150px}
+ body.panels-open .location{display:none}
+ footer{min-height:68px;padding:10px 8px;gap:6px;justify-content:flex-start}
+ .mode-control{padding:3px}.mode-control button{padding:10px 9px;font-size:13px}.long{display:none}.short{display:inline}
+ .tour-button{padding:12px 11px;font-size:13px}.more-button{display:block;margin-left:auto}.info-button{display:none}
+ #touch-controls{left:12px;bottom:80px}.dpad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px);gap:4px}.dpad button{font-size:19px}
+ #toast{bottom:86px}
+ #intro{align-items:flex-end;padding:0}
+ .intro-card{border-radius:18px 18px 0 0;padding:22px 18px 18px;max-height:92%;overflow:auto}
+ .intro-card h2{font-size:23px}
+ #intro-facts{gap:6px;margin:14px 0}#intro-facts div{padding:8px 8px 7px}#intro-facts strong{font-size:14px}
+}
+@media(max-width:700px){.rooms button{padding:8px 9px}#toast{top:150px;bottom:auto}}
