@@ -102,12 +102,6 @@ export function detailedInterior({root,m,H,box,cyl,rod,sphere,collisions,rendere
  for(const y of [.30,.72,1.14]){const end=y===1.14?5.92:6.24;for(let z=5.055;z<end;z+=.065)rod([6.01,y,z],[6.01,y+.20,z],.0025,wire);rod([6.01,y+.20,5.055],[6.01,y+.20,end],.005,wire);}
  for(const y of [.22,.53]){wireShelf(6.295,6.55,1.414,.42,y);for(let x=5.588;x<7.002;x+=.055)rod([x,y,6.34],[x,y+.19,6.34],.0025,wire);rod([5.588,y+.19,6.34],[7.002,y+.19,6.34],.005,wire);}for(const x of [5.588,6.295,7.002])rod([x,.12,6.55],[x,.74,6.55],.004,wire);
  const storage=upgrade.group(12.744,0,-.19);root.children.slice(storageStart).filter(o=>o!==storage).forEach(o=>storage.add(o));storage.scale.x=-1;
- // Neutral schematic garments show the hanging storage seen in IMG_0006/0007.
- const garmentColors=['#c3c0b3','#35414c','#71786a','#b5aa91','#495153','#ddd9d0'];
- for(let i=0;i<8;i++){const x=5.92+i*.125,z=6.18,ma=new T.MeshStandardMaterial({color:garmentColors[i%garmentColors.length],roughness:1});
-  rod([x-.09,1.69,z],[x,1.76,z],.004,wire);rod([x,1.76,z],[x+.09,1.69,z],.004,wire);rod([x-.09,1.69,z],[x+.09,1.69,z],.004,wire);
-  rounded(x,1.35,z,.055,.65,.34,ma,.012);rod([x,1.76,z],[x,1.80,z],.004,wire);
- }
  // Each leaf rotates around its own jamb; both living leaves swing into the living room.
  function glazedDoor(x,z,w,hand=1,h=2.26){const g=upgrade.group(x,0,z),leaf=new T.Group();leaf.scale.x=hand;g.add(leaf);for(const xx of [0,w])box(xx,h/2,0,.045,h,.038,m.white,false,leaf);for(let y=.025;y<h;y+=h/5)box(w/2,y,0,w,.04,.038,m.white,false,leaf);box(w/2,h-.025,0,w,.04,.038,m.white,false,leaf);box(w/2,h/2,0,.024,h,.038,m.white,false,leaf);box(w/2,h/2,0,w-.045,h-.05,.01,m.frosted,false,leaf);rod([w-.12,1.01,.035],[w-.03,1.01,.035],.012,chrome,leaf);return g;}
  const livingLeft=glazedDoor(3.957,4.64,.675),livingRight=glazedDoor(4.987,4.64,.345,-1);
@@ -130,12 +124,6 @@ export function detailedInterior({root,m,H,box,cyl,rod,sphere,collisions,rendere
  // Two small framed leaf prints above the toilet on the black wall (IMG_8856, IMG_8823).
  {const frameMat=new T.MeshStandardMaterial({color:'#1b1c1d',roughness:.5}),matte=new T.MeshStandardMaterial({color:'#f1efe9',roughness:.9}),leafMat=new T.MeshStandardMaterial({color:'#6f7570',roughness:.6,metalness:.2});
   for(const z of [5.07,5.36]){const g=upgrade.group(.072,2.02,z,Math.PI/2);rounded(0,0,0,.26,.26,.022,frameMat,.004,g);box(0,0,.012,.215,.215,.004,matte,false,g);const leaf=new T.Mesh(new T.SphereGeometry(1,16,10),leafMat);leaf.scale.set(.075,.03,.006);leaf.rotation.z=.6;leaf.position.set(0,0,.016);g.add(leaf);rod([-.055,-.04,.017],[.055,.04,.017],.0025,leafMat,g);}}
- // Black wall bars with red climbing holds on the closet's west wall (IMG_0006).
- {const bars=new T.MeshStandardMaterial({color:'#151617',roughness:.45,metalness:.3}),hold=new T.MeshStandardMaterial({color:'#c4262e',roughness:.6});const x=5.76;
-  for(const z of [5.30,5.92])box(x,1.25,z,.05,2.5,.07,bars);
-  for(let y=.25;y<2.45;y+=.27)rod([x+.01,y,5.30],[x+.01,y,5.92],.016,bars);
-  for(const [y,z] of [[.75,5.42],[1.15,5.78],[1.6,5.50],[2.0,5.83],[2.3,5.40]]){const o=sphere(x+.06,y,z,.045,.035,.04,hold);o.castShadow=true;}
-  collisions.push({x0:5.674,x1:5.84,z0:5.25,z1:5.97});}
  // Layered ceiling cornices and fluted tall door casings give the real proportions.
  for(const z of [.085,4.64])for(let i=0;i<3;i++)box(5.433,H-.08-i*.018,z,3.42,.016,.025+i*.014,m.white);
  for(const x of [3.746,7.144])for(let i=0;i<3;i++)box(x,H-.08-i*.018,2.38,.025+i*.014,.016,4.60,m.white);
