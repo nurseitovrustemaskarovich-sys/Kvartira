@@ -83,3 +83,6 @@
 @media(min-width:701px) and (min-height:501px){
  body:not(:has(#map-body[hidden])) .interaction-panel{max-height:calc(100% - 510px);min-height:120px;overflow:auto}
 }
+/* No text selection or "copy" callout on long press (iOS/Android) for controls and the 3D view */
+button,canvas,#viewport,#touch-controls,.dpad,header,footer,.rooms,.location,.interaction-panel,.map-panel,#dims-fab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}.dpad button{touch-action:none}
